@@ -1,0 +1,230 @@
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #000; /* Video load hone tak black screen dikhegi */
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rocket-video {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover; /* Isse video bina stretch hue poore screen par fit ho jayegi */
+}
+
+body {
+    background: url('test-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-attachment: fixed;
+    margin: 0;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#registration-form {
+    width: 80%;
+    padding: 25px;
+    background: rgba(255,255,255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255, 0.2);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    margin-top: 50px;
+
+}
+
+input[type="text"], input[type="number"] {
+    width: 60%;
+    padding: 12px;
+    margin: 15px auto;
+    display: block;
+    border: 2px solid #00e676;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+
+}
+
+input[type="text"]:focus {
+    border-color: #00e676;
+    box-shadow: 0 0 10px #00e676;
+}
+
+p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color:#fff;
+    margin-top: 25px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+
+}
+
+.option-container {
+    display: block;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #00e676;
+    padding: 12px 15px;
+    margin: 10p auto;
+    width: 58%;
+    max-width: 500px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    color: white;
+    font-size: 20px;
+
+}
+
+.option-container:hover {
+    background: rgba(0, 230, 118, 0.2);
+    transform: translate(-3px);
+    box-shadow: 0 5px 15px rgba(0, 230, 118, 0.3)
+}
+
+.option-container:has(input[type="radio"]:checked) {
+    background: #00e676;
+    color: #000;
+    font-weight: bold;
+}
+
+input[type="radio"] {
+    margin-right: 12px;
+    border: 1px solid #00e676;
+    transform: scale(1.02);
+}
+
+.option-container span {
+    font-size: 17px;
+    margin-left: 10px;
+}
+
+#test-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Sab kuch ek ke niche ek center mein layega */
+    width: 100%;
+    text-align: center;
+}
+
+#submit-btn {
+    width: 60%; /* Button ki chaurai badhane ke liye */
+    padding: 15px 30px; /* Andar se space dene ke liye (Upar-Niche, Daaye-Baaye) */
+    font-size: 20px; /* Text bada karne ke liye */
+    font-weight: bold; /* Text ko mota karne ke liye */
+    background-color: #00e676; /* Green color jo portal par chamkega */
+    color: white;
+    border: none;
+    border-radius: 10px; /* Corners ko thoda round karne ke liye */
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s; /* Hover effect ke liye */
+}
+
+/* Jab mouse button par le jayein */
+#submit-btn:hover {
+    background-color: #00c853;
+    transform: scale(1.05); /* Thoda sa zoom effect */
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+}
+
+.logo-container img {
+    width: 110px;
+    height: auto;
+    border-radius: 8px;
+
+}
+
+/* Start Test Button ko behtar banane ke liye */
+#start-btn, button[onclick*="startTest"] { 
+    font-size: 1.2rem;       /* Text ko thoda bada karne ke liye */
+    padding: 12px 30px;      /* 20% bada size aur behtar dabba */
+    margin-top: 30px;        /* Upar se gap taaki wo chipka na rahe */
+    margin-bottom: 40px;     /* Neeche se thoda extra gap */
+    background-color: #007bff; /* Ek bright professional blue color */
+    color: white;
+    border: none;
+    border-radius: 8px;      /* Thode curved corners */
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s ease; /* Hover effect ke liye */
+}
+
+/* Jab mouse button par jaye (Hover effect) */
+#start-btn:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);  /* Halka sa aur bada hoga jab mouse jayega */
+}
+
+/* --- MOBILE RESPONSIVE CODE --- */
+@media screen and (max-width: 600px) {
+    /* Poore body ka alignment mobile ke liye */
+    body {
+        padding: 10px;
+        overflow-x: hidden; /* Side scrolling khatam karne ke liye */
+    }
+
+    /* Logos ko chota aur fit karne ke liye */
+    .logo-container {
+        gap: 12px; 
+        margin-top: 15px;
+    }
+
+    .logo-container img {
+        width: 60px; /* Mobile par perfect size */
+        height: auto;
+    }
+
+    /* Title text ka size adjust kiya */
+    h1 {
+        font-size: 20px !important;
+        margin: 15px 0;
+    }
+
+    /* Saare inputs aur containers ko screen ki width ke barabar kiya */
+    input[type="text"], 
+    input[type="number"],
+    .question-container,
+    #home-section {
+        width: 95% !important;
+        max-width: 100%;
+        box-sizing: border-box; /* Padding ko width ke andar rakhne ke liye */
+        margin: 10px auto;
+    }
+
+    /* Buttons ko bada aur touch-friendly banaya */
+    #start-btn, .submit-btn {
+        width: 70% !important;
+        padding: 12px;
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    /* MCQ text aur options ki spacing */
+    .question-text {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+}
